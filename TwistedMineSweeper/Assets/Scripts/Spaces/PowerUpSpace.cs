@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LoadBoard : MonoBehaviour
+public class PowerUpSpace : Space
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
