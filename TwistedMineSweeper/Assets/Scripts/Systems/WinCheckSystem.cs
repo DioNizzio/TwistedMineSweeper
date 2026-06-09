@@ -14,7 +14,7 @@ public class WinCheckSystem
     {
         if (_boardState.SpacesRevealed == _totalTilesWithoutBombs)
         {
-            // Trigger Win event
+            GameCommands.GameWonEvent();
         }
     }
 }

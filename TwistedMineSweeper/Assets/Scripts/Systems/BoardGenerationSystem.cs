@@ -36,7 +36,7 @@ public class BoardGenerationSystem
     {
         Random rng = new Random(_gameState.CurrentSeed);
 
-        for (int i = 0; i < _boardState.BombCount; i++)
+        for (int i = 0; i < _boardState.BombCount-1; i++)
         {
             int x = rng.Next(0, _boardState.Size);
             int y = rng.Next(0, _boardState.Size);

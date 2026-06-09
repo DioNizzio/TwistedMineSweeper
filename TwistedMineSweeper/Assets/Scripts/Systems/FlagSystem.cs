@@ -9,10 +9,17 @@ public class FlagSystem
     public void ChangeFlagState(int x, int y)
     {
         if (_boardState.Board.TryGetValue(new Vector2(x, y), out TileState tile) && tile.IsFlagged)
+        {
             tile.IsFlagged = false;
+            _boardState.FlagCount++;
+        }
         else
+        {
             tile.IsFlagged = true;
+            _boardState.FlagCount--;
+        }
 
-        GameCommands.FlagTile(tile); // Notify listeners of the tile flag state change
+        GameCommands.UIFlagTile(new TileUIFlagInfo(tile.X, tile.Y, tile.IsFlagged)); // Notify listeners of the tile flag state change
+        GameCommands.FlagCountChanged(_boardState.FlagCount); // Notify listeners of the flag count change
     }
 }

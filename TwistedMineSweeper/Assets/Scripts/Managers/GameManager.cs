@@ -10,10 +10,12 @@ public class GameManager : MonoBehaviour
     private FlagSystem _flagSystem;
     private WinCheckSystem _winCheckSystem;
     private bool _firstClick;
+    private float _timerAux;
 
     private void Awake()
     {
         _firstClick = false;
+        _timerAux = 0;
     }
 
     private void Start()
@@ -30,6 +32,7 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         GameCommands.GameOver += GameOver;
+        GameCommands.GameWon += GameWon;
         GameCommands.OnRevealTile += ButtonClicked;
         GameCommands.OnFlagTile += TriggeredFlag;
     }
@@ -37,8 +40,24 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         GameCommands.GameOver -= GameOver;
+        GameCommands.GameWon -= GameWon;
         GameCommands.OnRevealTile -= ButtonClicked;
         GameCommands.OnFlagTile -= TriggeredFlag;
+    }
+
+    private void Update()
+    {
+        if (!_firstClick)
+            return;
+
+        _timerAux += Time.deltaTime;
+
+        if (_timerAux >= 1f)
+        {
+            _timerAux -= 1f;
+            _gameState.Timer++;
+            GameCommands.TimerChanged(_gameState.Timer); // Notify listeners of the timer change
+        }
     }
 
     // private void GenerateSeed(GameState gameState) => gameState.CurrentSeed = Random.Range(0, int.MaxValue); // Generate Seed
@@ -59,11 +78,18 @@ public class GameManager : MonoBehaviour
 
     public void TriggeredFlag(ToggleFlagCommand command)
     {
-        _flagSystem.ChangeFlagState(command.X, command.Y);
+        if (_firstClick)
+            _flagSystem.ChangeFlagState(command.X, command.Y);
     }
 
     private void GameOver()
     {
+        _firstClick = false;
         Debug.Log("Game Over!");
+    }
+
+    private void GameWon()
+    {
+        Debug.Log("Game Won!");
     }
 }

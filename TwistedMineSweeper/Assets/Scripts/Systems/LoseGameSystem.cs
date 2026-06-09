@@ -15,8 +15,11 @@ public class LoseGameSystem
     {
         foreach(var bombLocation in _boardState.BombLocations)
         {
-            _boardState.Board[bombLocation].IsRevealed = true;
+            TileState tile = _boardState.Board[bombLocation];
+            tile.IsRevealed = true;
+            GameCommands.UpdateTile(new TileUiInfo(tile.X, tile.Y, tile.Number, tile.IsBomb, tile.IsEmpty, tile.IsNumbered)); // Notify listeners of the tile state change
         }
-        // Trigger Game Over event
+        _gameState.IsGameOver = true;
+        GameCommands.GameOverEvent(); // Notify listeners that the game is over
     }
 }

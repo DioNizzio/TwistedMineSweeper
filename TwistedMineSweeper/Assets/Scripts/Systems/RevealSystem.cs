@@ -15,7 +15,7 @@ public class RevealSystem
     {
         TileState tile = _boardState.Board[new(x, y)];
         tile.IsRevealed = true;
-        GameCommands.UpdateTile(tile); // Notify listeners of the tile state change
+        GameCommands.UpdateTile(new TileUiInfo(tile.X, tile.Y, tile.Number, tile.IsBomb, tile.IsEmpty, tile.IsNumbered)); // Notify listeners of the tile state change
         _boardState.SpacesRevealed++;
 
         if (tile.IsBomb)
