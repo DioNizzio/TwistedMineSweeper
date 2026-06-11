@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIManager : MonoBehaviour
+public class UIController : MonoBehaviour
 {
     [SerializeField] private List<Button> _buttons;
     [SerializeField] private TMP_Text _flagCountText;
@@ -23,8 +23,8 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameCommands.GameOver += InactivateButtons;
-        GameCommands.GameWon += InactivateButtons;
+        GameCommands.GameOver += DeactivateButtons;
+        GameCommands.GameWon += DeactivateButtons;
         GameCommands.OnTileStateChanged += UpdateTileUI;
         GameCommands.OnTileFlagged += UpdateTileFlagUI;
         GameCommands.OnFlagCountChanged += UpdateFlagCountText;
@@ -34,8 +34,8 @@ public class UIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        GameCommands.GameOver -= InactivateButtons;
-        GameCommands.GameWon -= InactivateButtons;
+        GameCommands.GameOver -= DeactivateButtons;
+        GameCommands.GameWon -= DeactivateButtons;
         GameCommands.OnTileStateChanged -= UpdateTileUI;
         GameCommands.OnTileFlagged -= UpdateTileFlagUI;
         GameCommands.OnFlagCountChanged -= UpdateFlagCountText;
@@ -95,7 +95,7 @@ public class UIManager : MonoBehaviour
         _timerText.text = time.ToString();
     }
 
-    private void InactivateButtons()
+    private void DeactivateButtons()
     {
         foreach (var button in _tileButtons.Values)
             button.interactable = false;
